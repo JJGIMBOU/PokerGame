@@ -33,6 +33,14 @@ class PokerHand:
         return True
 
     @property
+    def is_straight_flush(self):
+        return self.is_flush and self.is_straight
+
+    @property
+    def is_normal_flush(self):
+        return self.is_flush and not self.is_straight
+
+    @property
     def num_matches(self):
         count = 0
         for i in range(5):
@@ -85,12 +93,12 @@ class PokerHand:
 # print(cards)
 
 tries = 0
-total_hits = 100
+total_hits = 10
 hits = 0
 while True:
     hand = PokerHand()
     tries += 1
-    if hand.is_straight:
+    if hand.is_straight_flush:
         hits = hits + 1
         print(hand)
     if hits == total_hits:
