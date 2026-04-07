@@ -19,6 +19,8 @@ class PlayingCard:
     def rank(self):
         return self._rank
 
+    def __gt__(self, other):
+        return PlayingCard.RANKS.index(self._rank) > PlayingCard.RANKS.index(other.rank)
 
     def __str__(self):
         return f"{self.rank}{self.suit}"
